@@ -1,26 +1,16 @@
 *** Settings ***
 Documentation     Suite de testes para cadastro de anúncios de bicicletas.
 
-Library           Browser    jsextension=${EXECDIR}/robot/resources/mocks/ads.js
 
 Resource          ../resources/base.resource
 
 Test Setup        Begin Web Test
 Test Teardown     End Web Test
 
-*** Variables ***
-&{MY_BIKE}    title=Caloi Cross 1994 - clássica e conservada
-...           description=Relíquia dos anos 90! Bicicleta Caloi Cross original, toda revisada e em excelente estado. Pneus novos, pintura retrô preservada e selim original da época. Ideal para colecionadores e fãs de bikes vintage.
-...           brand=Caloi
-...           model=Cross Aro 20
-...           price=${1800}
-...           year=${1994}
-...           sellerName=Fernando Papito
-...           whatsapp=11930091001
 
 *** Test Cases ***
-Deve cadastrar um anúncio com sucesso
-    [Tags]    success    smoke
+deve cadastrar um anúncio com sucesso
+    [Tags]    CAD0001 success    smoke
     
     Ad Creation Mock    ${MY_BIKE}
 
@@ -33,8 +23,8 @@ Deve cadastrar um anúncio com sucesso
     Wait For Elements State     text=Obrigado por escolher o BikeBoard para anunciar sua bicicleta    visible
     Wait For Elements State     text=Seu anúncio foi enviado para nossa equipe de moderação    visible
 
-Deve exibir erros para todos os campos obrigatórios não preenchidos
-    [Tags]    validation
+deve exibir erro em cada campo obrigatório quando o formulário é enviado vazio
+    [Tags]    CAD0002   validation
     Click Advertise Link
     Submit Ad Form
 
@@ -51,8 +41,8 @@ Deve exibir erros para todos os campos obrigatórios não preenchidos
         Wait For Elements State     text=${msg}    visible
     END
 
-Deve exibir erro quando o WhatsApp tem formato inválido
-    [Tags]    validation    temp
+não deve cadastrar quando o WhatsApp tem formato inválido
+    [Tags]    CAD0003   validation
     ${TestData}=    Create Dictionary    &{MY_BIKE}    whatsapp=1111
     
     Click Advertise Link
@@ -61,9 +51,9 @@ Deve exibir erro quando o WhatsApp tem formato inválido
 
     Wait For Elements State     text=WhatsApp inválido (formato: 11999999999)    visible
 
-Deve exibir erro quando o WhatsApp tem menos de 10 dígitos
-    [Tags]    validation
-     ${TestData}=    Create Dictionary    &{MY_BIKE}    whatsapp=119999999
+não deve cadastrar quando o WhatsApp tem menos de 10 dígitos
+    [Tags]    CAD0004   validation
+     ${TestData}=    Create Dictionary   &{MY_BIKE}    whatsapp=119999999
     
     Click Advertise Link
     Fill Ad Form       ${TestData}
@@ -71,8 +61,8 @@ Deve exibir erro quando o WhatsApp tem menos de 10 dígitos
 
     Wait For Elements State     text=WhatsApp deve ter 10 ou 11 dígitos    visible
 
-Deve exibir erro quando a descrição tem menos de 30 caracteres
-    [Tags]    validation
+não deve cadastrar quando a descrição tem menos de 30 caracteres
+    [Tags]    CAD0005   validation
     ${TestData}=    Create Dictionary    &{MY_BIKE}    description=Bike muito bonita!
     
     Click Advertise Link
@@ -81,8 +71,8 @@ Deve exibir erro quando a descrição tem menos de 30 caracteres
 
     Wait For Elements State     text=Descrição deve ter pelo menos 30 caracteres    visible
 
-Deve mostrar erro quando o preço é menor que R$ 100
-    [Tags]    validation
+não deve cadastrar quando o preço é menor que R$ 100
+    [Tags]    CAD0006   validation
     ${TestData}=    Create Dictionary    &{MY_BIKE}    price=99
     
     Click Advertise Link

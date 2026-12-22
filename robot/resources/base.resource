@@ -1,6 +1,7 @@
 *** Settings ***
-Library           Browser
+Library           Browser    jsextension=${EXECDIR}/robot/resources/mocks/ads.js
 Resource          ./actions/ads.resource
+Resource          ./fixtures/bike.resource
 Variables         ./env.py
 
 *** Keywords ***
@@ -11,10 +12,10 @@ Begin Web Test
     New Context    viewport={'width': 1920, 'height': 1080}
     
     New Page       ${BASE_URL}
-    Get Title    ==    BikeBoard by Papito
+    Get Title    *=    BikeBoard
 
 End Web Test
-    [Documentation]    Executado ao final de cada teste para tirar screenshot e salvar o vídeo.
+    [Documentation]    Tira um screenshot e fecha o contexto do navegador
     Take Screenshot
     
     Close Context

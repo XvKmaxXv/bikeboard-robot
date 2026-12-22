@@ -1,5 +1,3 @@
-*** Settings ***
-Library    Browser
 
 *** Keywords ***
 Click Advertise Link
