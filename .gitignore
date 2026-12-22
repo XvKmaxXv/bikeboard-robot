@@ -1,2 +1,19 @@
+# Dependências
+node_modules/
+.venv/
+__pycache__/
+
+# Resultados do Robot
 logs/
-node_modules
+output.xml
+log.html
+report.html
+browser/
+playwright-log.txt
+
+# Variáveis de ambiente
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
