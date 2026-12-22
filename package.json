@@ -1,5 +1,5 @@
 {
-  "name": "bike-board-web",
+  "name": "bikeboard-robot",
   "version": "1.0.0",
   "description": "Plataforma de Classificados para Compra e Venda de Bicicletas",
   "main": "index.js",
@@ -12,10 +12,12 @@
     "reactjs",
     "bike"
   ],
-  "author": "Fernando Papito",
+  "author": "Matheus Peyerl",
   "license": "MIT",
   "dependencies": {
     "serve": "^14.2.5"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wait-on": "^9.5.1"
+  }
 }
