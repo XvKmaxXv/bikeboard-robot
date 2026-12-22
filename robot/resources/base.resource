@@ -1,10 +1,7 @@
 *** Settings ***
 Library           Browser
 Resource          ./actions/ads.resource
-
-*** Variables ***
-${BASE_URL}       http://localhost:3000
-${BROWSER}        chromium
+Variables         ./env.py
 
 *** Keywords ***
 Begin Web Test
