@@ -35,6 +35,9 @@ jobs:
       - name: Instalar as dependências da aplicação
         run: yarn install --frozen-lockfile
 
+      - name: Conferir a formatação
+        run: yarn format:check
+
       - name: Instalar Python
         uses: actions/setup-python@v6
         with:
