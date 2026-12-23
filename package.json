@@ -4,7 +4,9 @@
   "description": "Plataforma de Classificados para Compra e Venda de Bicicletas",
   "main": "index.js",
   "scripts": {
-    "start": "serve -s src"
+    "start": "serve -s src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "robotframework",
@@ -18,6 +20,7 @@
     "serve": "^14.2.5"
   },
   "devDependencies": {
+    "prettier": "^3.10.3",
     "wait-on": "^9.5.1"
   }
 }

@@ -3,6 +3,7 @@
 ![E2E Tests](https://github.com/XvKmaxXv/bikeboard-robot/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
 ![Robot Framework](https://img.shields.io/badge/Robot%20Framework-000000?style=flat-square&logo=robotframework&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black)
 
 Automação de **testes E2E** com Robot Framework e Browser Library para o BikeBoard, uma plataforma de classificados para compra e venda de bicicletas.
 
@@ -27,15 +28,20 @@ Automação de **testes E2E** com Robot Framework e Browser Library para o BikeB
 | Browser Library | Automação do navegador (usa o Playwright por baixo) em Chromium, Firefox e WebKit |
 | Python | Ambiente de execução dos testes |
 | python-dotenv | Configuração por variáveis de ambiente |
+| Prettier | Formatação dos arquivos JavaScript, conferida no CI |
 | serve | Servidor estático da aplicação |
 
 ## Cenários cobertos
 
-**6 testes E2E** do cadastro de anúncio. A aplicação não tem back-end, então as respostas da API são simuladas por uma extensão JavaScript da Browser Library.
+**23 testes E2E**. A aplicação não tem back-end, então as respostas da API são simuladas por uma extensão JavaScript da Browser Library.
 
-| Funcionalidade | Cenários |
-| --- | --- |
-| Cadastro de anúncio | Cadastro com sucesso · todos os campos obrigatórios vazios · WhatsApp com formato inválido · WhatsApp com menos de 10 dígitos · descrição com menos de 30 caracteres · preço abaixo de R$ 100 |
+| Funcionalidade | Testes | Cenários |
+| --- | --- | --- |
+| Cadastro de anúncio | 18 | Cadastro com sucesso · campos obrigatórios · limites de título, descrição, preço e ano · formato do nome e do WhatsApp · marca "Outra" · máscaras · dados enviados para a API · falha e recusa da API |
+| Listagem de anúncios | 2 | Anúncios aprovados · lista vazia |
+| Página não encontrada | 3 | Página 404 · voltar ao início · ir para os anúncios |
+
+Cada teste tem um ID como tag (`CAD0001`, `BRD0001`, `PNF0001`…), o mesmo nas versões em Playwright e Cypress.
 
 ## Estrutura do projeto
 
@@ -43,16 +49,21 @@ Automação de **testes E2E** com Robot Framework e Browser Library para o BikeB
 bikeboard-robot/
 ├── robot/
 │   ├── tests/
-│   │   └── ads.robot      # Cadastro de anúncio
+│   │   ├── ads.robot          # Cadastro de anúncio
+│   │   ├── board.robot        # Listagem de anúncios
+│   │   └── not_found.robot    # Página 404
 │   └── resources/
-│       ├── actions/       # Keywords do cadastro
-│       ├── mocks/         # Respostas simuladas da API (JavaScript)
-│       ├── base.resource  # Abrir e fechar o navegador
-│       └── env.py         # Variáveis lidas do .env
-├── src/                   # Build da aplicação (vem do curso)
-├── .github/workflows/     # Pipeline de CI
+│       ├── actions/           # Keywords (preencher, enviar, conferir)
+│       ├── fixtures/          # Massa de dados
+│       ├── mocks/             # Respostas simuladas da API (JavaScript)
+│       ├── base.resource      # Abrir e fechar o navegador
+│       └── env.py             # Variáveis lidas do .env
+├── src/                       # Build da aplicação (vem do curso)
+├── .github/workflows/         # Pipeline de CI
+├── .vscode/settings.json      # Prettier como formatador no VS Code
 ├── requirements.txt
-├── package.json           # Só para servir a aplicação
+├── package.json               # Servir a aplicação e formatar o JavaScript
+├── .prettierrc.json
 └── .env.example
 ```
 
@@ -86,11 +97,24 @@ yarn start
 # Terminal 2: testes (com o ambiente virtual ativo)
 robot -d ./logs robot/tests
 
+# Só um cenário, pelo ID
+robot -d ./logs --include CAD0015 robot/tests
+
 # Outro navegador
 robot -d ./logs -v BROWSER:firefox robot/tests
 ```
 
 O relatório fica em `logs/report.html`.
+
+### Formatação
+
+```bash
+# Formata os arquivos JavaScript, JSON e YAML
+yarn format
+
+# Só confere, sem alterar (o mesmo que o CI roda)
+yarn format:check
+```
 
 ### Variáveis de ambiente
 
@@ -100,19 +124,49 @@ O relatório fica em `logs/report.html`.
 
 ## CI/CD
 
-Os testes rodam no **GitHub Actions** a cada push e pull request na `main`. Pela aba **Actions** também dá para rodar manualmente e escolher o navegador (Chromium, Firefox ou WebKit). O `report.html` e o `log.html` de cada execução ficam disponíveis como artefato.
+Os testes rodam no **GitHub Actions** a cada push e pull request na `main`. Antes dos testes, o pipeline confere a formatação com o Prettier: se algum arquivo estiver fora do padrão, o job falha. Pela aba **Actions** também dá para rodar manualmente e escolher o navegador (Chromium, Firefox ou WebKit). O `report.html` e o `log.html` de cada execução ficam disponíveis como artefato.
 
 ## Boas práticas aplicadas
 
-- **Keywords reaproveitáveis** em arquivos `.resource`: os testes chamam `Fill Ad Form` e `Submit Ad Form` em vez de repetir seletores
-- **Mock da API** com uma extensão JavaScript da Browser Library (`page.route`), já que a aplicação não tem back-end
-- **Massa de dados** num dicionário, com variações por cenário
-- **Tags** para rodar grupos de testes (`--include validation`)
+- **Keywords reaproveitáveis** em arquivos `.resource`: os testes chamam `Fill Ad Form`, `Submit Ad Form`, `Alert Message` e `Field Value` em vez de repetir seletores
+- **Browser Library importada num lugar só** (`base.resource`), já com a extensão dos mocks
+- **Mock da API** com uma extensão JavaScript da Browser Library (`page.route`), simulando sucesso, recusa e falha
+- **Conferência da requisição** com `Promise To` e `Wait For Request`, além do que aparece na tela
+- **Massa de dados** num arquivo próprio (`fixtures/`), com variações por cenário
+- **Datas calculadas no teste**, para o teste do ano máximo continuar certo nos próximos anos
+- **IDs como tag**, para rodar um cenário pelo ID (`--include CAD0015`)
+- **Prettier** nos arquivos JavaScript, com conferência no CI
 - URL da aplicação fora do código, lida do `.env`
 
 ## Além do curso
 
-_Em construção._
+O curso cobre 6 cenários do cadastro. Por conta própria, acrescentei:
+
+- **17 cenários autorais**, com o resultado esperado tirado do comportamento de cada rota da aplicação
+- **IDs por cenário** (`CAD0001`, `BRD0001`, `PNF0001`…), iguais nas versões em Playwright, Cypress e Robot Framework, usados como tag para rodar um teste pelo ID
+- **Testes da listagem de anúncios e da página 404**, que o curso não cobre
+- **Conferência dos dados enviados para a API**, além do que aparece na tela
+- **Prettier** com conferência da formatação no CI
+
+| ID | Cenário |
+| --- | --- |
+| CAD0007 | Não deve cadastrar quando o título passa de 80 caracteres |
+| CAD0008 | Não deve cadastrar quando o título tem caracteres especiais |
+| CAD0009 | Não deve cadastrar quando a descrição passa de 800 caracteres |
+| CAD0010 | Não deve cadastrar quando o preço passa de R$ 100 mil |
+| CAD0011 | Não deve cadastrar quando o ano é anterior a 1980 |
+| CAD0012 | Não deve cadastrar quando o ano é posterior ao ano que vem |
+| CAD0013 | Não deve cadastrar quando o nome tem números |
+| CAD0014 | Deve cadastrar com uma marca fora da lista ("Outra") |
+| CAD0015 | Deve enviar o ano como número e o WhatsApp só com dígitos |
+| CAD0016 | Deve formatar o preço e o WhatsApp enquanto o usuário digita |
+| CAD0017 | Deve avisar quando a API falha ao criar o anúncio |
+| CAD0018 | Deve mostrar a mensagem da API quando ela recusa o anúncio |
+| BRD0001 | Deve listar os anúncios aprovados |
+| BRD0002 | Deve mostrar o estado vazio quando não há anúncios |
+| PNF0001 | Deve mostrar a página 404 em uma rota inexistente |
+| PNF0002 | Deve voltar ao início a partir da página 404 |
+| PNF0003 | Deve ir para os anúncios a partir da página 404 |
 
 ## Outras versões
 

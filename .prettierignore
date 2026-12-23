@@ -1,0 +1,9 @@
+node_modules/
+src/
+playwright-report/
+test-results/
+cypress/videos/
+cypress/screenshots/
+logs/
+*.md
+.venv/
