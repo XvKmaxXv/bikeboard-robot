@@ -1,6 +1,6 @@
 # BikeBoard: testes E2E com Robot Framework
 
-![E2E Tests](https://github.com/XvKmaxXv/bikeboard-robot/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
+![E2E Tests](https://github.com/matheus-peyerl/bikeboard-robot/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
 ![Robot Framework](https://img.shields.io/badge/Robot%20Framework-000000?style=flat-square&logo=robotframework&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black)
@@ -78,7 +78,7 @@ bikeboard-robot/
 ### Instalação
 
 ```bash
-git clone https://github.com/XvKmaxXv/bikeboard-robot.git
+git clone https://github.com/matheus-peyerl/bikeboard-robot.git
 cd bikeboard-robot
 yarn install
 python -m venv .venv
@@ -172,7 +172,7 @@ O curso cobre 6 cenários do cadastro. Por conta própria, acrescentei:
 
 A mesma aplicação, com os mesmos 23 testes e os mesmos IDs, automatizada com três ferramentas:
 
-| | [Playwright](https://github.com/XvKmaxXv/bikeboard-playwright) | [Cypress](https://github.com/XvKmaxXv/bikeboard-cypress) | [Robot Framework](https://github.com/XvKmaxXv/bikeboard-robot) |
+| | [Playwright](https://github.com/matheus-peyerl/bikeboard-playwright) | [Cypress](https://github.com/matheus-peyerl/bikeboard-cypress) | [Robot Framework](https://github.com/matheus-peyerl/bikeboard-robot) |
 | --- | --- | --- | --- |
 | Linguagem dos testes | JavaScript | JavaScript | Keywords (mocks em JavaScript) |
 | Navegadores a cada push | Chromium, Firefox e WebKit | Chrome | Chromium |
@@ -193,4 +193,4 @@ A mesma aplicação, com os mesmos 23 testes e os mesmos IDs, automatizada com t
 
 ---
 
-Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/XvKmaxXv)
+Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/matheus-peyerl)
